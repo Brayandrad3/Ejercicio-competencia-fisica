@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "guia": "AP1.1_GA1_FISICA",
+    "instrumento": "GA1_IE_AA1_EV1ADSO_T_FISICA",
+    "programa": "Análisis y Desarrollo de Software",
+    "ficha": "3065273",
+    "instructor": "JAIME HERNANDO GONZALEZ",
+    "ciudad": "Villeta, Cundinamarca",
+    "actividad": "Interpretar cambios físicos"
+  },
+  "ejercicio": {
+    "numero": 2,
+    "titulo": "Caída libre",
+    "enunciado": "Un objeto cae libremente y pasa por delante de un observador situado a 300 m del suelo. A los dos segundos pasa por delante de otro observador que está a 200 m del suelo. Calcular la altura desde la que cae.",
+    "datos": {
+      "y1": 300,
+      "y2": 200,
+      "deltaT": 2,
+      "g": 9.8
+    },
+    "unidades": {
+      "y1": "m",
+      "y2": "m",
+      "deltaT": "s",
+      "g": "m/s²",
+      "h": "m"
+    },
+    "opciones": [
+      { "letra": "a", "valor": 250.88 },
+      { "letra": "b", "valor": 100.66 },
+      { "letra": "c", "valor": 382.45 },
+      { "letra": "d", "valor": 50.32 }
+    ],
+    "respuestaCorrecta": "c"
+  }
+}

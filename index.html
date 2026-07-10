@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CAÍDA LIBRE // Física ADSO — SENA</title>
+    <meta name="description"
+        content="Algoritmo interactivo en JavaScript para resolver un ejercicio de caída libre — Guía AP1.1_GA1_FISICA, SENA ADSO." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Orbitron:wght@400..900&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+</head>
+
+<body>
+
+    <!-- fondo decorativo -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-orbs" aria-hidden="true">
+        <span class="orb orb--pink"></span>
+        <span class="orb orb--blue"></span>
+        <span class="orb orb--silver"></span>
+    </div>
+
+    <!-- marquee ticker -->
+    <div class="ticker" aria-hidden="true">
+        <div class="ticker__track">
+            <span>★ SENA · ADSO · FICHA 3065273 ★ GUÍA AP1.1_GA1_FISICA ★ CAÍDA LIBRE ★ g = 9.8 m/s² ★ SENA · ADSO ·
+                FICHA 3065273 ★ GUÍA AP1.1_GA1_FISICA ★ CAÍDA LIBRE ★ g = 9.8 m/s² ★</span>
+            <span>★ SENA · ADSO · FICHA 3065273 ★ GUÍA AP1.1_GA1_FISICA ★ CAÍDA LIBRE ★ g = 9.8 m/s² ★ SENA · ADSO ·
+                FICHA 3065273 ★ GUÍA AP1.1_GA1_FISICA ★ CAÍDA LIBRE ★ g = 9.8 m/s² ★</span>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <header class="hero">
+        <p class="hero__eyebrow" data-kinetic-fade>PROGRAMA · ANÁLISIS Y DESARROLLO DE SOFTWARE</p>
+        <h1 class="hero__title" id="kineticTitle" aria-label="CAÍDA LIBRE">
+            <span class="line line--1" data-split="CAÍDA"></span>
+            <span class="line line--2" data-split="LIBRE"></span>
+        </h1>
+        <p class="hero__subtitle" data-kinetic-fade>
+            Ejercicio 2 · Guía <strong>AP1.1_GA1_FISICA</strong> resuelto con un algoritmo en <span
+                class="glow">JavaScript</span>
+        </p>
+        <div class="hero__badges" data-kinetic-fade>
+            <span class="chip">y1 = 300 m</span>
+            <span class="chip">y2 = 200 m</span>
+            <span class="chip">Δt = 2 s</span>
+            <span class="chip chip--accent">g = 9.8 m/s²</span>
+        </div>
+        <a href="#enunciado" class="scroll-cue" aria-hidden="true"><span></span></a>
+    </header>
+
+    <main>
+        <!-- ENUNCIADO -->
+        <section id="enunciado" class="panel panel--window reveal">
+            <div class="window">
+                <div class="window__bar">
+                    <span class="window__dot dot--r"></span>
+                    <span class="window__dot dot--y"></span>
+                    <span class="window__dot dot--g"></span>
+                    <span class="window__bar-title">enunciado.exe</span>
+                </div>
+                <div class="window__body">
+                    <h2 class="section-title">Enunciado</h2>
+                    <p id="enunciadoTexto" class="window__text">Cargando enunciado…</p>
+                    <ul class="options-list" id="opcionesList" aria-label="Opciones de respuesta"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIMULACIÓN -->
+        <section class="panel reveal">
+            <h2 class="section-title section-title--center">Simulación de la caída</h2>
+            <p class="section-desc">El objeto parte desde la altura <strong>h</strong> y cruza a dos observadores
+                separados por un intervalo de <strong>2 s</strong>.</p>
+
+            <div class="sim">
+                <div class="sim__ruler" aria-hidden="true">
+                    <span class="sim__mark" style="--pos:0%">h</span>
+                    <span class="sim__mark" style="--pos:21.6%">300 m</span>
+                    <span class="sim__mark" style="--pos:47.7%">200 m</span>
+                    <span class="sim__mark" style="--pos:100%">0 m</span>
+                </div>
+                <div class="sim__track">
+                    <div class="sim__observer" style="--pos:21.6%"><span>👤 A</span></div>
+                    <div class="sim__observer" style="--pos:47.7%"><span>👤 B</span></div>
+                    <div class="sim__ball" id="simBall"></div>
+                    <div class="sim__ground"></div>
+                </div>
+                <div class="sim__readout">
+                    <div><span class="readout__label">t</span><span class="readout__value" id="simTime">0.00 s</span>
+                    </div>
+                    <div><span class="readout__label">y(t)</span><span class="readout__value" id="simHeight">— m</span>
+                    </div>
+                </div>
+                <button class="btn btn--ghost" id="simReplay" type="button">▶ Repetir simulación</button>
+            </div>
+        </section>
+
+        <!-- PROCEDIMIENTO -->
+        <section class="panel reveal">
+            <h2 class="section-title section-title--center">Procedimiento paso a paso</h2>
+            <ol class="steps" id="stepsList"></ol>
+
+            <div class="result-card">
+                <p class="result-card__label">Altura desde la que cae el objeto</p>
+                <p class="result-card__value"><span id="resultCounter">0</span> m</p>
+                <p class="result-card__match" id="resultMatch"></p>
+            </div>
+        </section>
+
+        <!-- CALCULADORA -->
+        <section id="calculadora" class="panel panel--window reveal">
+            <div class="window">
+                <div class="window__bar">
+                    <span class="window__dot dot--r"></span>
+                    <span class="window__dot dot--y"></span>
+                    <span class="window__dot dot--g"></span>
+                    <span class="window__bar-title">calculadora.js</span>
+                </div>
+                <div class="window__body">
+                    <h2 class="section-title">Calculadora interactiva</h2>
+                    <p class="section-desc">Prueba el algoritmo con tus propios datos. Debe cumplirse y1 &gt; y2 &gt; 0
+                        y Δt &gt; 0.</p>
+
+                    <form id="calcForm" class="calc-form" novalidate>
+                        <label class="field">
+                            <span>y1 — altura al observador 1 (m)</span>
+                            <input type="number" id="inputY1" step="any" required />
+                        </label>
+                        <label class="field">
+                            <span>y2 — altura al observador 2 (m)</span>
+                            <input type="number" id="inputY2" step="any" required />
+                        </label>
+                        <label class="field">
+                            <span>Δt — tiempo entre observadores (s)</span>
+                            <input type="number" id="inputDt" step="any" required />
+                        </label>
+                        <label class="field">
+                            <span>g — gravedad (m/s²)</span>
+                            <input type="number" id="inputG" step="any" required />
+                        </label>
+                        <div class="calc-form__actions">
+                            <button type="submit" class="btn btn--primary">Calcular altura</button>
+                            <button type="button" class="btn btn--ghost" id="btnReset">Usar datos del enunciado</button>
+                        </div>
+                    </form>
+
+                    <div id="calcOutput" class="calc-output" hidden>
+                        <ol class="steps" id="calcSteps"></ol>
+                        <div class="result-card result-card--compact">
+                            <p class="result-card__label">Resultado</p>
+                            <p class="result-card__value"><span id="calcResultValue">—</span> m</p>
+                        </div>
+                    </div>
+                    <p id="calcError" class="calc-error" role="alert" hidden></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p class="footer__marquee">SENA · REGIONAL CUNDINAMARCA · CENTRO DE DESARROLLO AGROINDUSTRIAL Y EMPRESARIAL</p>
+        <div class="footer__meta">
+            <span id="footerFicha">Ficha —</span>
+            <span id="footerInstructor">Instructor —</span>
+            <span>Villeta, Cundinamarca</span>
+        </div>
+        <p class="footer__made">Hecho con <span class="glow">HTML · CSS · JavaScript</span> — Estilo Retro Y2K</p>
+    </footer>
+
+    <script src="assets/script.js"></script>
+</body>
+
+</html>
